@@ -8,27 +8,27 @@ import SearchBox from "../SearchBox/SearchBox";
 import { fetchNotes } from "../../services/noteService";
 import Modal from "../Modal/Modal";
 import NoteForm from "../NoteForm/NoteForm";
-import Pagination from "../Pagination/Pagination";
+// import Pagination from "../Pagination/Pagination";
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [currentPage, setCurrentPage] = useState<number>(1);
+  // const [currentPage, setCurrentPage] = useState<number>(1);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   // const debouncedSearchQuery = useDebouncedCallback(setSearchQuery, 300);
   const debouncedSearchQuery = useDebouncedCallback((value: string) => {
     setSearchQuery(value);
-    setCurrentPage(1);
+    // setCurrentPage(1);
   }, 300);
 
-  const { data, isSuccess, isLoading } = useQuery({
-    queryKey: ["notes", searchQuery, currentPage],
-    queryFn: () => fetchNotes( currentPage, searchQuery),
+  const { data,  isLoading } = useQuery({
+    queryKey: ["notes", searchQuery, ],
+    queryFn: () => fetchNotes( ),
     placeholderData: keepPreviousData,
   });
 
   const notes = data?.notes ?? [];
-  const totalPages = data?.totalPages ?? 0;
+ 
 
   const openModal = () => {
     setIsModalOpen(true);
@@ -43,14 +43,7 @@ export default function App() {
       <header className={css.toolbar}>
         <SearchBox value={searchQuery} onSearch={debouncedSearchQuery} />
         <Toaster position="top-center" />
-        {isSuccess && totalPages > 1 && (
-          <Pagination
-            totalPages={totalPages}
-            currentPage={currentPage}
-            onPageChange={setCurrentPage}
-          />
-        )}
-        <button className={css.button} onClick={openModal}>
+                 <button className={css.button} onClick={openModal}>
           Create note +
         </button>
       </header>
